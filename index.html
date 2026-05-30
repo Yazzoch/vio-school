@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIO School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="sections.css?v=5">
+<link rel="stylesheet" href="orbital.css?v=2">
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+       ============================================================ -->
+  <section class="slide bg-white" data-screen-label="Hero" id="s-hero">
+    <canvas class="shader-bg" data-shader></canvas>
+    <div class="hero-decor" aria-hidden="true">
+      <div class="blob" style="width:420px;height:420px;background:#ECE1D4;left:-120px;top:-80px"></div>
+      <div class="blob" style="width:340px;height:340px;background:#F0E7D3;right:-90px;top:120px"></div>
+      <div class="blob" style="width:300px;height:300px;background:#E4E8D7;left:60px;bottom:-90px"></div>
+    </div>
+
+    <!-- top bar: wordmark + language toggle -->
+    <div class="hero-top">
+      <div class="wordmark">
+        <span class="mark">В</span>
+        <span class="name">VIO <b>SCHOOL</b></span>
+      </div>
+      <div class="hero-top-right">
+        <span class="lang-label" data-en="Choose your language">Choisis ta langue</span>
+        <div class="lang-toggle" id="langToggle">
+          <button data-lang="fr" class="on"><span class="flag flag-fr"></span> FR</button>
+          <button data-lang="en"><span class="flag flag-gb"></span> EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- variation toggle -->
+    <div class="var-toggle" data-vargroup="hero">
+      <button data-var="a" class="on">Layout A</button>
+      <button data-var="b">Layout B</button>
+    </div>
+
+    <!-- VARIATION A — centered stacked -->
+    <div class="hero-a var-hero" data-var="a">
+      <div class="avatar av-leo float" style="--size:230px" data-tiltable>
+        <span class="glyph">L</span>
+        <span class="crown">👑</span>
+        <span class="role-badge" data-en="Leo · Headmaster">Leo · Directeur</span>
+      </div>
+      <h1 class="display hero-headline" data-en="Speak Russian. For real.">Parle russe. Vraiment.</h1>
+      <p class="lead hero-sub" data-en="Your own team of AI teachers. From A1 to C2.">Ta propre équipe de profs IA. Du niveau A1 au C2.</p>
+      <div class="hero-cta">
+        <button class="btn btn-green" data-en="Start for free →">Commencer gratuitement →</button>
+        <button class="btn btn-ghost" data-en="See how it works">Voir comment ça marche</button>
+      </div>
+      <div class="hero-badges">
+        <span class="chip"><span class="flag flag-ru"></span> <span data-en="Russian">Russe</span></span>
+        <span class="chip chip-lav" data-en="12 languages">12 langues</span>
+        <span class="chip chip-purple">A1 → C2</span>
+      </div>
+    </div>
+
+    <!-- VARIATION B — split -->
+    <div class="hero-b var-hero hidden" data-var="b">
+      <div class="hero-b-left">
+        <p class="eyebrow" data-en="AI Language School">École de langues IA</p>
+        <h1 class="display" style="font-size:96px" data-en="Speak Russian.<br>For real.">Parle russe.<br>Vraiment.</h1>
+        <p class="lead" data-en="Your own team of AI teachers, structured like a real school. From A1 to C2.">Ta propre équipe de profs IA, structurée comme une vraie école. Du niveau A1 au C2.</p>
+        <div class="hero-cta">
+          <button class="btn btn-green" data-en="Start for free →">Commencer gratuitement →</button>
+          <button class="btn btn-ghost" data-en="See how it works">Voir comment ça marche</button>
+        </div>
+        <div class="hero-badges">
+          <span class="chip"><span class="flag flag-ru"></span> <span data-en="Russian">Russe</span></span>
+          <span class="chip chip-lav" data-en="12 languages">12 langues</span>
+          <span class="chip chip-purple">A1 → C2</span>
+        </div>
+      </div>
+      <div class="hero-b-right">
+        <div class="avatar av-leo float" style="--size:280px" data-tiltable>
+          <span class="glyph">L</span><span class="crown">👑</span>
+          <span class="role-badge" data-en="Leo · Headmaster">Leo · Directeur</span>
+        </div>
+        <div class="orbit av-viktor-o"><div class="avatar av-viktor float d1" style="--size:96px"><span class="glyph">V</span></div></div>
+        <div class="orbit av-sofia-o"><div class="avatar av-sofia float d2" style="--size:96px"><span class="glyph">S</span></div></div>
+        <div class="orbit av-max-o"><div class="avatar av-max float d3" style="--size:96px"><span class="glyph">M</span></div></div>
+      </div>
+    </div>
+
+    <div class="slide-tag"><span class="dot"></span> VIO SCHOOL</div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — LEARNING PATH (simple, static)
+       ============================================================ -->
+  <section class="slide bg-lav" data-screen-label="Parcours" id="s-orbit">
+    <div class="path-head">
+      <div class="path-head-left">
+        <p class="eyebrow" data-en="Your learning map">Ta carte d'apprentissage</p>
+        <h2 class="display" style="font-size:60px;margin-top:8px" data-en="Your journey">Ton parcours</h2>
+        <p class="lead" style="margin-top:10px;max-width:560px" data-en="Six subjects, one team. Here's where you stand.">Six matières, une équipe. Voici où tu en es.</p>
+      </div>
+      <div class="path-legend">
+        <span class="ol"><i class="ol-dot done"></i> <span data-en="Completed">Terminé</span></span>
+        <span class="ol"><i class="ol-dot prog"></i> <span data-en="In progress">En cours</span></span>
+        <span class="ol"><i class="ol-dot pend"></i> <span data-en="Up next">À venir</span></span>
+      </div>
+    </div>
+
+    <div class="path-grid">
+      <div class="card path-card" data-team="viktor">
+        <div class="pc-row">
+          <div class="tile-icon ti-purple">Я</div>
+          <span class="path-status done" data-en="Complete">Terminé</span>
+        </div>
+        <h3 class="path-title" data-en="Grammar">Grammaire</h3>
+        <p class="path-teacher" data-en="Viktor · A1–A2">Viktor · A1–A2</p>
+        <div class="path-bar"><span data-w="85" style="width:85%"></span></div>
+        <p class="path-mastery"><b>85%</b> <span data-en="mastery">de maîtrise</span></p>
+      </div>
+
+      <div class="card path-card" data-team="sofia">
+        <div class="pc-row">
+          <div class="tile-icon ti-orange">Аб</div>
+          <span class="path-status done" data-en="Complete">Terminé</span>
+        </div>
+        <h3 class="path-title" data-en="Vocabulary">Vocabulaire</h3>
+        <p class="path-teacher" data-en="Sofia · 500 words">Sofia · 500 mots</p>
+        <div class="path-bar orange"><span data-w="72" style="width:72%"></span></div>
+        <p class="path-mastery"><b>72%</b> <span data-en="mastery">de maîtrise</span></p>
+      </div>
+
+      <div class="card path-card" data-team="sofia">
+        <div class="pc-row">
+          <div class="tile-icon ti-orange">📖</div>
+          <span class="path-status prog" data-en="In progress">En cours</span>
+        </div>
+        <h3 class="path-title" data-en="Reading">Lecture</h3>
+        <p class="path-teacher" data-en="Sofia · in progress">Sofia · en cours</p>
+        <div class="path-bar orange"><span data-w="60" style="width:60%"></span></div>
+        <p class="path-mastery"><b>60%</b> <span data-en="mastery">de maîtrise</span></p>
+      </div>
+
+      <div class="card path-card" data-team="max">
+        <div class="pc-row">
+          <div class="tile-icon ti-green">🎙</div>
+          <span class="path-status prog" data-en="In progress">En cours</span>
+        </div>
+        <h3 class="path-title" data-en="Speaking">Speaking</h3>
+        <p class="path-teacher" data-en="Max · in progress">Max · en cours</p>
+        <div class="path-bar green"><span data-w="58" style="width:58%"></span></div>
+        <p class="path-mastery"><b>58%</b> <span data-en="mastery">de maîtrise</span></p>
+      </div>
+
+      <div class="card path-card pend" data-team="max">
+        <div class="pc-row">
+          <div class="tile-icon ti-green">🎧</div>
+          <span class="path-status pend" data-en="Up next">À venir</span>
+        </div>
+        <h3 class="path-title" data-en="Listening">Écoute</h3>
+        <p class="path-teacher" data-en="Max · up next">Max · à venir</p>
+        <div class="path-bar green"><span data-w="30" style="width:30%"></span></div>
+        <p class="path-mastery"><b>30%</b> <span data-en="mastery">de maîtrise</span></p>
+      </div>
+
+      <div class="card path-card pend" data-team="leo">
+        <div class="pc-row">
+          <div class="tile-icon ti-neutral">🏛</div>
+          <span class="path-status pend" data-en="Up next">À venir</span>
+        </div>
+        <h3 class="path-title" data-en="Culture">Culture</h3>
+        <p class="path-teacher" data-en="Leo · up next">Leo · à venir</p>
+        <div class="path-bar"><span data-w="15" style="width:15%"></span></div>
+        <p class="path-mastery"><b>15%</b> <span data-en="mastery">de maîtrise</span></p>
+      </div>
+    </div>
+
+    <div class="slide-tag"><span class="dot"></span> <span data-en="Learning map">Carte du parcours</span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — DASHBOARD
+       ============================================================ -->
+  <section class="slide bg-white" data-screen-label="Dashboard" id="s-dash">
+    <div class="var-toggle" data-vargroup="dash">
+      <button data-var="a" class="on">Layout A</button>
+      <button data-var="b">Layout B</button>
+    </div>
+
+    <!-- VARIATION A — bento -->
+    <div class="dash-a var-dash" data-var="a">
+      <div class="dash-head">
+        <div>
+          <h2 class="display dash-greet" data-en="Hi Yassine 👋">Bonjour Yassine 👋</h2>
+          <div class="dash-meta">
+            <span class="chip"><span class="flag flag-ru"></span> <span data-en="Russian">Russe</span></span>
+            <span class="chip chip-purple" data-en="Level 3">Niveau 3</span>
+            <span class="chip chip-orange">🔥 <span data-en="12 days">12 jours</span></span>
+          </div>
+        </div>
+        <div class="avatar av-leo float" style="--size:96px"><span class="glyph">L</span></div>
+      </div>
+
+      <div class="dash-xp card">
+        <div class="dash-xp-top">
+          <span data-en="Weekly progress">Progression hebdo</span>
+          <span class="fw-900" style="color:var(--purple)">780 / 1000 XP</span>
+        </div>
+        <div class="progress"><span data-w="78" style="width:0"></span></div>
+        <p class="muted dash-xp-sub" data-en="220 XP to reach Level 4">Plus que 220 XP pour le Niveau 4</p>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card card-l-purple teacher-tile tilt3d" data-tilt>
+          <div class="tt-row pop">
+            <div class="tile-icon ti-purple">あ</div>
+            <div class="avatar av-viktor" style="--size:64px"><span class="glyph">V</span></div>
+          </div>
+          <p class="tt-label pop" data-en="Grammar · Viktor">Grammaire · Viktor</p>
+          <h3 class="tt-title pop" data-en="Lesson 4: Russian cases">Leçon 4 : Les cas russes</h3>
+          <div class="progress" style="margin-top:18px"><span data-w="40" style="width:0"></span></div>
+        </div>
+        <div class="card card-l-orange teacher-tile tilt3d" data-tilt>
+          <div class="tt-row pop">
+            <div class="tile-icon ti-orange">📖</div>
+            <div class="avatar av-sofia" style="--size:64px"><span class="glyph">S</span></div>
+          </div>
+          <p class="tt-label pop" data-en="Reading · Sofia">Lecture · Sofia</p>
+          <h3 class="tt-title pop" data-en="Text: Red Square">Texte : La Place Rouge</h3>
+          <div class="progress orange" style="margin-top:18px"><span data-w="60" style="width:0"></span></div>
+        </div>
+        <div class="card card-l-green teacher-tile tilt3d" data-tilt>
+          <div class="tt-row pop">
+            <div class="tile-icon ti-green">🎙</div>
+            <div class="avatar av-max" style="--size:64px"><span class="glyph">M</span></div>
+          </div>
+          <p class="tt-label pop" data-en="Speaking · Max">Speaking · Max</p>
+          <h3 class="tt-title pop" data-en="Speaking: Introduce yourself">Speaking : Se présenter</h3>
+          <div class="progress green" style="margin-top:18px"><span data-w="25" style="width:0"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VARIATION B — sidebar + focus -->
+    <div class="dash-b var-dash hidden" data-var="b">
+      <aside class="dash-side">
+        <div class="avatar av-leo float" style="--size:120px"><span class="glyph">L</span><span class="role-badge" data-en="Leo">Leo</span></div>
+        <h2 class="display" style="font-size:46px" data-en="Hi Yassine 👋">Bonjour Yassine 👋</h2>
+        <div class="dash-side-stats">
+          <div class="side-stat"><span class="ss-num">3</span><span class="ss-lab" data-en="Level">Niveau</span></div>
+          <div class="side-stat"><span class="ss-num" style="color:var(--orange)">12</span><span class="ss-lab" data-en="Day streak 🔥">Jours 🔥</span></div>
+          <div class="side-stat"><span class="ss-num" style="color:var(--green)">780</span><span class="ss-lab">XP</span></div>
+        </div>
+        <div class="dash-side-xp">
+          <div class="dash-xp-top"><span data-en="To Level 4">Vers Niveau 4</span><span class="fw-900">78%</span></div>
+          <div class="progress"><span data-w="78" style="width:0"></span></div>
+        </div>
+      </aside>
+      <div class="dash-main">
+        <p class="eyebrow" data-en="Today's plan">Au programme aujourd'hui</p>
+        <div class="dash-list">
+          <div class="card card-l-purple dash-row tilt3d" data-tilt>
+            <div class="tile-icon ti-purple pop">あ</div>
+            <div class="pop"><p class="tt-label" data-en="Grammar · Viktor">Grammaire · Viktor</p><h3 class="tt-title" data-en="Lesson 4: Russian cases">Leçon 4 : Les cas russes</h3></div>
+            <button class="btn btn-purple btn-sm pop" data-en="Resume">Reprendre</button>
+          </div>
+          <div class="card card-l-orange dash-row tilt3d" data-tilt>
+            <div class="tile-icon ti-orange pop">📖</div>
+            <div class="pop"><p class="tt-label" data-en="Reading · Sofia">Lecture · Sofia</p><h3 class="tt-title" data-en="Text: Red Square">Texte : La Place Rouge</h3></div>
+            <button class="btn btn-orange btn-sm pop" data-en="Open">Ouvrir</button>
+          </div>
+          <div class="card card-l-green dash-row tilt3d" data-tilt>
+            <div class="tile-icon ti-green pop">🎙</div>
+            <div class="pop"><p class="tt-label" data-en="Speaking · Max">Speaking · Max</p><h3 class="tt-title" data-en="Speaking: Introduce yourself">Speaking : Se présenter</h3></div>
+            <button class="btn btn-green btn-sm pop" data-en="Start">Démarrer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leo speech bubble bottom right -->
+    <div class="dash-leo-bubble">
+      <div class="speech" data-en="Viktor is waiting for you today.">Viktor t'attend aujourd'hui.</div>
+      <div class="avatar av-leo float d1" style="--size:88px"><span class="glyph">L</span></div>
+    </div>
+
+    <div class="slide-tag"><span class="dot"></span> <span data-en="Student dashboard">Tableau de bord</span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — THE TEACHERS
+       ============================================================ -->
+  <section class="slide bg-lav" data-screen-label="Teachers" id="s-team">
+    <div class="team-head">
+      <div class="avatar av-leo float" style="--size:104px"><span class="glyph">L</span><span class="crown">👑</span><span class="role-badge" data-en="Director">Directeur</span></div>
+      <h2 class="display" style="font-size:78px;margin-top:42px" data-en="Your team">Ton équipe</h2>
+      <p class="lead" data-en="Four AI teachers. One school. One goal — get you speaking.">Quatre profs IA. Une école. Un objectif — te faire parler.</p>
+    </div>
+    <div class="team-grid">
+      <div class="card card-t-purple team-card tilt3d" data-tilt>
+        <div class="avatar av-viktor float pop" style="--size:128px"><span class="glyph">V</span></div>
+        <h3 class="team-name pop">Viktor</h3>
+        <p class="team-role pop" style="color:var(--purple)" data-en="Grammar & Conjugation">Grammaire & Conjugaison</p>
+        <p class="team-quote pop" data-en="“I never move on until the rule is crystal clear.”">« Je ne passe jamais à la suite tant que la règle n'est pas claire. »</p>
+        <button class="btn btn-purple btn-sm pop" data-en="Meet Viktor">Rencontrer Viktor</button>
+      </div>
+      <div class="card card-t-orange team-card tilt3d" data-tilt>
+        <div class="avatar av-sofia float d1 pop" style="--size:128px"><span class="glyph">S</span></div>
+        <h3 class="team-name pop">Sofia</h3>
+        <p class="team-role pop" style="color:var(--orange)" data-en="Reading & Vocabulary">Lecture & Vocabulaire</p>
+        <p class="team-quote pop" data-en="“I take you into Russian culture through its texts.”">« Je t'emmène dans la culture russe à travers les textes. »</p>
+        <button class="btn btn-orange btn-sm pop" data-en="Meet Sofia">Rencontrer Sofia</button>
+      </div>
+      <div class="card card-t-green team-card tilt3d" data-tilt>
+        <div class="avatar av-max float d2 pop" style="--size:128px"><span class="glyph">M</span></div>
+        <h3 class="team-name pop">Max</h3>
+        <p class="team-role pop" style="color:var(--green)" data-en="Speaking & Pronunciation">Speaking & Prononciation</p>
+        <p class="team-quote pop" data-en="“One more time. You're almost perfect.”">« Allez encore une fois. T'es presque parfait. »</p>
+        <button class="btn btn-green btn-sm pop" data-en="Meet Max">Rencontrer Max</button>
+      </div>
+    </div>
+    <div class="slide-tag"><span class="dot"></span> <span data-en="The teachers">Les profs</span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4 — CONVERSATION WITH LEO
+       ============================================================ -->
+  <section class="slide bg-white" data-screen-label="Chat" id="s-chat">
+    <div class="chat-wrap">
+      <!-- chat 60% -->
+      <div class="chat-main">
+        <div class="chat-head">
+          <div class="avatar av-leo float" style="--size:64px"><span class="glyph">L</span></div>
+          <div>
+            <p class="chat-name">Leo</p>
+            <p class="chat-status"><span class="online-dot"></span> <span data-en="Online · replies in Russian">En ligne · répond en russe</span></p>
+          </div>
+        </div>
+        <div class="chat-log" id="chatLog">
+          <div class="bubble bot">
+            <p class="ru">Привет! Как дела сегодня?</p>
+            <p class="tr" data-en="Hi! How are you today?">Salut ! Comment ça va aujourd'hui ?</p>
+          </div>
+          <div class="bubble me"><p class="ru">Всё хорошо, спасибо!</p></div>
+          <div class="bubble bot">
+            <p class="ru">Отлично! Расскажи мне о своём дне.</p>
+            <p class="tr" data-en="Great! Tell me about your day.">Super ! Raconte-moi ta journée.</p>
+          </div>
+        </div>
+        <div class="chat-input">
+          <input id="chatInput" type="text" placeholder="Écris en russe…" data-en-ph="Type in Russian…" data-fr-ph="Écris en russe…">
+          <button class="chat-send" id="chatSend" aria-label="Send">➤</button>
+        </div>
+      </div>
+      <!-- corrections 40% -->
+      <div class="chat-side">
+        <h3 class="side-title" data-en="Real-time corrections">Corrections en temps réel</h3>
+        <div class="corr-card">
+          <p class="corr-label" data-en="Grammar">Grammaire</p>
+          <p class="corr-line">Всё хорошо<span class="corr-ok">✓</span></p>
+          <p class="corr-note" data-en="Perfect — neuter agreement is correct.">Parfait — l'accord au neutre est correct.</p>
+        </div>
+        <div class="corr-card warn">
+          <p class="corr-label" data-en="Watch out">Attention</p>
+          <p class="corr-line"><span class="hl-wrong">спасибо большое</span></p>
+          <p class="corr-note" data-en="Word order: say “большое спасибо”.">Ordre des mots : dis « большое спасибо ».</p>
+        </div>
+        <h4 class="vocab-title" data-en="New vocabulary">Nouveau vocabulaire</h4>
+        <ul class="vocab-list">
+          <li><button class="audio-btn" aria-label="play">🔊</button><span class="v-ru">сегодня</span><span class="v-tr" data-en="today">aujourd'hui</span></li>
+          <li><button class="audio-btn" aria-label="play">🔊</button><span class="v-ru">день</span><span class="v-tr" data-en="day">le jour</span></li>
+          <li><button class="audio-btn" aria-label="play">🔊</button><span class="v-ru">рассказать</span><span class="v-tr" data-en="to tell">raconter</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-tag"><span class="dot"></span> <span data-en="Conversation">Conversation</span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5 — VIKTOR'S LESSON
+       ============================================================ -->
+  <section class="slide bg-white lesson-bg" data-screen-label="Lesson" id="s-lesson">
+    <div class="cyr-watermark" aria-hidden="true">Я</div>
+    <div class="lesson-top">
+      <span class="fw-900" data-en="Lesson 4/12">Leçon 4/12</span>
+      <div class="progress" style="width:520px"><span data-w="33" style="width:0"></span></div>
+      <div class="avatar av-viktor float" style="--size:72px"><span class="glyph">V</span></div>
+    </div>
+
+    <div class="lesson-card card">
+      <p class="eyebrow" data-en="Grammar rule">Règle de grammaire</p>
+      <h2 class="display lesson-rule" data-en="The accusative case">L'accusatif (винительный падеж)</h2>
+
+      <div class="sentence-block">
+        <p class="sent-ru"><span class="w-sub">Я</span> <span class="w-verb">читаю</span> <span class="w-obj">книгу</span></p>
+        <p class="sent-tl">Ya chitayu knigu</p>
+        <p class="sent-fr" data-en="I am reading a book">Je lis un livre</p>
+        <div class="legend">
+          <span class="lg lg-p" data-en="subject">sujet</span>
+          <span class="lg lg-o" data-en="verb">verbe</span>
+          <span class="lg lg-g" data-en="object">complément</span>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <p class="ex-q" data-en="Complete: “I see <b>the city</b>” (город → ?)">Complète : « Je vois <b>la ville</b> » (город → ?)</p>
+        <div class="ex-options" id="exOptions">
+          <button class="ex-opt" data-correct="1">город<span class="opt-sub">accusatif</span></button>
+          <button class="ex-opt">города<span class="opt-sub">génitif</span></button>
+          <button class="ex-opt">городу<span class="opt-sub">datif</span></button>
+        </div>
+        <div class="ex-footer">
+          <p class="ex-feedback" id="exFeedback"></p>
+          <button class="btn btn-green" id="exValidate" data-en="Check">Valider</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viktor-bubble">
+      <div class="speech" id="viktorSpeech" data-en="Take your time. The rule first.">Prends ton temps. La règle d'abord.</div>
+    </div>
+    <div class="slide-tag"><span class="dot"></span> <span data-en="Viktor · Grammar">Viktor · Grammaire</span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6 — MAX'S SPEAKING
+       ============================================================ -->
+  <section class="slide bg-green" data-screen-label="Speaking" id="s-speak">
+    <div class="speak-left">
+      <div class="avatar av-max float" style="--size:150px"><span class="glyph">M</span><span class="role-badge">Max</span></div>
+      <div class="speech green" id="maxSpeech" data-en="You're warming up! 🔥">Tu chauffes ! 🔥</div>
+    </div>
+
+    <div class="speak-center">
+      <p class="eyebrow" style="color:var(--green)" data-en="Repeat after Max">Répète après Max</p>
+      <p class="speak-ru">Меня зовут Ясин</p>
+      <p class="speak-ph">[me-NYA za-VUT ya-SIN]</p>
+      <div class="wave" id="wave"></div>
+      <button class="mic-btn" id="micBtn">
+        <span class="mic-ico">🎙</span>
+        <span class="mic-label" id="micLabel" data-en="Press to speak">Appuyer pour parler</span>
+      </button>
+    </div>
+
+    <div class="speak-right card">
+      <p class="corr-label" data-en="Pronunciation score">Score de prononciation</p>
+      <div class="score-ring" id="scoreRing">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="sr-track"/><circle cx="60" cy="60" r="52" class="sr-fill" id="srFill"/></svg>
+        <span class="score-num" id="scoreNum">0%</span>
+      </div>
+      <h4 class="phon-title" data-en="Phoneme breakdown">Détail des phonèmes</h4>
+      <div class="phon-list">
+        <span class="phon ok">ме</span><span class="phon ok">ня</span><span class="phon ok">зо</span>
+        <span class="phon ok">вут</span><span class="phon ok">я</span><span class="phon bad">сы</span>
+      </div>
+      <p class="phon-hint"><span class="bad-ex">ы</span> <span data-en="harder — round your lips less">plus dur — arrondis moins les lèvres</span></p>
+    </div>
+    <div class="slide-tag"><span class="dot"></span> <span data-en="Max · Speaking">Max · Speaking</span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7 — PROGRESSION
+       ============================================================ -->
+  <section class="slide bg-white" data-screen-label="Progression" id="s-prog">
+    <div class="prog-head">
+      <h2 class="display" style="font-size:64px" data-en="Your journey">Ta progression</h2>
+      <p class="lead" data-en="From beginner to fluent — every step mapped.">Du débutant au bilingue — chaque étape balisée.</p>
+    </div>
+
+    <!-- road -->
+    <div class="road">
+      <div class="road-line"></div>
+      <div class="road-fill"></div>
+      <div class="milestone done"><span class="ms-dot"></span><span class="ms-lab">A1</span></div>
+      <div class="milestone done"><span class="ms-dot"></span><span class="ms-lab">A2</span></div>
+      <div class="milestone current">
+        <div class="avatar av-leo float" style="--size:78px"><span class="glyph">L</span></div>
+        <span class="ms-dot"></span><span class="ms-lab" data-en="You are here">Tu es ici</span>
+      </div>
+      <div class="milestone"><span class="ms-dot"></span><span class="ms-lab">B1</span></div>
+      <div class="milestone"><span class="ms-dot"></span><span class="ms-lab">B2</span></div>
+      <div class="milestone"><span class="ms-dot"></span><span class="ms-lab">C1</span></div>
+      <div class="milestone"><span class="ms-dot"></span><span class="ms-lab">C2</span></div>
+    </div>
+
+    <div class="prog-cols">
+      <!-- skills radar -->
+      <div class="card prog-card">
+        <h4 class="pc-title" data-en="Skills">Compétences</h4>
+        <div class="radar-wrap">
+          <svg viewBox="0 0 260 240" id="radar"></svg>
+        </div>
+      </div>
+
+      <!-- badges -->
+      <div class="card prog-card">
+        <h4 class="pc-title" data-en="Achievements">Badges</h4>
+        <div class="badge-wall">
+          <div class="badge earned bob3d" style="--bc:#9C6A47">🏅<span data-en="First lesson">1ère leçon</span></div>
+          <div class="badge earned bob3d" style="--bc:#BE8A4E">📚<span data-en="50 words">50 mots</span></div>
+          <div class="badge earned bob3d" style="--bc:#7C8A5E">🔥<span data-en="7-day streak">7 jours</span></div>
+          <div class="badge earned bob3d" style="--bc:#C9A24B">⭐<span data-en="Level 3">Niveau 3</span></div>
+          <div class="badge locked">🔒<span data-en="Locked">Bloqué</span></div>
+          <div class="badge locked">🔒<span data-en="Locked">Bloqué</span></div>
+        </div>
+      </div>
+
+      <!-- activity -->
+      <div class="card prog-card">
+        <h4 class="pc-title" data-en="This week">Cette semaine</h4>
+        <div class="heat" id="heat"></div>
+        <div class="xp-chart">
+          <svg viewBox="0 0 300 120" id="xpline"></svg>
+        </div>
+        <p class="muted pc-foot"><span class="fw-900" style="color:var(--purple)">+340 XP</span> <span data-en="this week">cette semaine</span></p>
+      </div>
+    </div>
+    <div class="slide-tag"><span class="dot"></span> <span data-en="Progression">Progression</span></div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+<script src="fx.js?v=3"></script>
+<script src="i18n.js?v=2"></script>
+<script src="app.js?v=3"></script>
+<script src="shader.js?v=1"></script>
+</body>
+</html>

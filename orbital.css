@@ -1,0 +1,144 @@
+/* ============================================================
+   VIO SCHOOL — radial orbital learning map
+   Adapted from the radial-orbital-timeline concept into the
+   bright VIO palette. Leo at the centre, subjects in orbit.
+   ============================================================ */
+
+#s-orbit { overflow: hidden; }
+#s-orbit::before { /* soft radial glow behind the system */
+  content: "";
+  position: absolute; left: 50%; top: 52%; width: 1100px; height: 1100px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(156,106,71,.12), rgba(156,106,71,0) 60%);
+  pointer-events: none;
+}
+
+.orbit-head { position: absolute; top: 86px; left: 110px; z-index: 30; }
+.orbit-legend { display: flex; gap: 24px; margin-top: 26px; }
+.ol { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--charcoal-60); }
+.ol-dot { width: 16px; height: 16px; border-radius: 50%; }
+.ol-dot.done { background: var(--green); }
+.ol-dot.prog { background: var(--purple); }
+.ol-dot.pend { background: var(--lavender-deep); border: 2px solid var(--charcoal-40); }
+
+/* stage fills the slide; everything is centred on the middle */
+.orbit-stage { position: absolute; inset: 0; }
+.orbit-ring {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none;
+}
+.orbit-ring.r1 { width: 660px; height: 660px; border: 2px solid rgba(156,106,71,.18); }
+.orbit-ring.r2 { width: 860px; height: 860px; border: 2px dashed rgba(156,106,71,.12); }
+
+/* centre — Leo */
+.orbit-center {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  z-index: 60; display: grid; place-items: center;
+}
+.orbit-ping {
+  position: absolute; width: 148px; height: 148px; border-radius: 50%;
+  border: 2px solid rgba(156,106,71,.4);
+  animation: orbitPing 3s cubic-bezier(0,0,.2,1) infinite;
+}
+.orbit-ping.d { animation-delay: 1.5s; }
+@keyframes orbitPing {
+  0%   { transform: scale(1); opacity: .7; }
+  80%,100% { transform: scale(2.1); opacity: 0; }
+}
+.orbit-center-label {
+  position: absolute; bottom: -46px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; background: #fff; color: var(--charcoal);
+  font-size: 18px; font-weight: 800; padding: 7px 18px; border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* a node = wrapper (positioned each frame by JS) + dot + label + card */
+.orb-node {
+  position: absolute; left: 50%; top: 52%;
+  width: 0; height: 0;
+  --theme: var(--purple); --theme-soft: var(--purple-soft);
+}
+.orb-node[data-team="viktor"] { --theme: var(--purple); --theme-soft: var(--purple-soft); }
+.orb-node[data-team="sofia"]  { --theme: var(--orange); --theme-soft: var(--orange-soft); }
+.orb-node[data-team="max"]    { --theme: var(--green);  --theme-soft: var(--green-soft); }
+.orb-node[data-team="leo"]    { --theme: var(--purple); --theme-soft: var(--purple-soft); }
+
+.orb-glow {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--theme) 26%, transparent), transparent 70%);
+  pointer-events: none; transition: opacity .4s;
+}
+.orb-dot {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1);
+  width: 88px; height: 88px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--theme); color: var(--theme);
+  display: grid; place-items: center; font-size: 38px;
+  box-shadow: var(--shadow-md); cursor: pointer;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), background .3s, color .3s, box-shadow .3s;
+}
+.orb-dot:hover { transform: translate(-50%, -50%) scale(1.1); }
+.orb-node.related .orb-dot { background: var(--theme-soft); }
+.orb-node.expanded .orb-dot {
+  background: var(--theme); color: #fff;
+  transform: translate(-50%, -50%) scale(1.32);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--theme) 22%, transparent), var(--shadow-lg);
+}
+.orb-node.pulse .orb-dot { animation: orbPulse 1.2s ease-out infinite; }
+@keyframes orbPulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--theme) 50%, transparent); }
+  100% { box-shadow: 0 0 0 20px color-mix(in srgb, var(--theme) 0%, transparent); }
+}
+
+.orb-status {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(20px, -38px);
+  width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+.orb-status.done { background: var(--green); }
+.orb-status.prog { background: var(--purple); }
+.orb-status.pend { background: var(--charcoal-40); }
+
+.orb-label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, 58px);
+  white-space: nowrap; font-weight: 800; font-size: 21px; color: var(--charcoal-60);
+  transition: color .3s, transform .3s;
+}
+.orb-node.expanded .orb-label { color: var(--charcoal); transform: translate(-50%, 70px) scale(1.06); }
+
+/* expanded detail card — bright VIO card */
+.orb-card {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, 96px);
+  width: 360px; background: #fff; border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg); border-top: 6px solid var(--theme);
+  padding: 26px 28px; z-index: 300; cursor: default;
+  animation: orbCardIn .3s cubic-bezier(.22,1,.36,1);
+}
+@keyframes orbCardIn {
+  from { opacity: 0; transform: translate(-50%, 80px) scale(.94); }
+  to   { opacity: 1; transform: translate(-50%, 96px) scale(1); }
+}
+.orb-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.orb-badge { font-size: 15px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+.orb-badge.done { background: var(--green-soft); color: #4F5A36; }
+.orb-badge.prog { background: var(--purple-soft); color: var(--purple); }
+.orb-badge.pend { background: #EEE8DC; color: var(--charcoal-60); }
+.orb-date { font-size: 17px; font-weight: 800; color: var(--charcoal-40); }
+.orb-card h3 { font-size: 27px; font-weight: 900; margin: 0 0 8px; }
+.orb-card p.orb-content { font-size: 19px; font-weight: 600; color: var(--charcoal-60); margin: 0 0 16px; line-height: 1.45; }
+.orb-energy-row { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.orb-energy-row .e-val { color: var(--theme); font-variant-numeric: tabular-nums; }
+.orb-energy { height: 10px; border-radius: 999px; background: var(--lavender-deep); overflow: hidden; }
+.orb-energy > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--theme) 60%, #fff), var(--theme)); width: 0; transition: width .9s cubic-bezier(.22,1,.36,1); }
+.orb-links { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--line); }
+.orb-links-title { font-size: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--charcoal-40); margin: 0 0 10px; }
+.orb-links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.orb-link {
+  font-family: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--lavender); border: 2px solid var(--line); color: var(--charcoal);
+  border-radius: 999px; padding: 7px 14px; transition: all .15s;
+}
+.orb-link:hover { border-color: var(--theme); color: var(--theme); transform: translateY(-2px); }
